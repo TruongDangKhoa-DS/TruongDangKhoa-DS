@@ -24,12 +24,12 @@ Công cụ chính: Python (phân tích dữ liệu và mô hình), JavaScript, S
 | **Remux** | Sửa container của file MP4 trước khi đăng lên TikTok; hình và tiếng giữ nguyên từng byte | [upload.exomaly.com](https://upload.exomaly.com) |
 | **Upscale** | Phóng ảnh lên 2K hoặc 4K ngay trong trình duyệt, ảnh không rời khỏi máy bạn | [upscale.exomaly.com](https://upscale.exomaly.com) |
 | **Geulbit** | Dịch chữ Hàn trong ảnh sang tiếng Việt: chụp hoặc chọn ảnh, bản dịch hiện đè lên đúng chỗ chữ gốc, kèm từ vựng | [geulbit.exomaly.com](https://geulbit.exomaly.com) |
+| **Deck** | Bàn điều khiển âm thanh cho sự kiện, chạy ngay trong trình duyệt và không cần mạng: nhạc nền, hiệu ứng, fade, crossfade, phím tắt sân khấu, dò BPM và tone. Thiết kế gốc bởi HoangPham; Exomaly tích hợp và chỉnh sửa | [deck.exomaly.com](https://deck.exomaly.com/gioi-thieu/) |
 
 Mã nguồn các sản phẩm nằm ở kho riêng tư. Bản phát hành của Infall có tại [exomaly-download](https://github.com/TruongDangKhoa-DS/exomaly-download).
 
 ## Sắp ra mắt
 
-- **Deck**: bàn điều khiển âm thanh cho sự kiện, chạy ngay trong trình duyệt và không cần mạng: nhạc nền, hiệu ứng, fade, crossfade, phím tắt sân khấu, dò BPM và tone. Thiết kế gốc bởi HoangPham; Exomaly tích hợp và chỉnh sửa.
 - **Epochfold**: quay màn hình kèm âm thanh hệ thống, mic và webcam; cắt đoạn, zoom và xuất MP4 đến 60 khung hình/giây; có bản web (Chrome, Edge) và bản Windows.
 
 ## Phần mềm tự thiết kế cho riêng tôi

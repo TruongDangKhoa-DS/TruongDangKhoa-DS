@@ -434,10 +434,7 @@
     {
       "slug": "deck",
       "name": "Exomaly Deck",
-      "note": {
-        "vi": "Sắp ra mắt.",
-        "en": "Coming soon."
-      },
+      "url": "https://deck.exomaly.com/gioi-thieu/",
       "accent": "#ed4cc2",
       "asof": "2026-11-19",
       "tagline": {

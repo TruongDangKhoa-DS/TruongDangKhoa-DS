@@ -24,12 +24,12 @@ Main tools: Python (data analysis and models), JavaScript, SQL, Monkey C.
 | **Remux** | Fixes the container of an MP4 file before posting to TikTok; picture and sound stay byte-for-byte identical | [upload.exomaly.com](https://upload.exomaly.com) |
 | **Upscale** | Upscales images to 2K or 4K right in the browser; your image never leaves your device | [upscale.exomaly.com](https://upscale.exomaly.com) |
 | **Geulbit** | Translates Korean text in a photo into Vietnamese: take or pick a picture, the translation appears over the original words, with a vocabulary list | [geulbit.exomaly.com](https://geulbit.exomaly.com) |
+| **Deck** | A sound desk for live events that runs in your browser, fully offline: background music and effects with fades, crossfade, stage hotkeys, BPM and key detection. Originally designed by HoangPham; integrated and adapted by Exomaly | [deck.exomaly.com](https://deck.exomaly.com/gioi-thieu/) |
 
 Source code is kept in private repositories. Infall release builds are available at [exomaly-download](https://github.com/TruongDangKhoa-DS/exomaly-download).
 
 ## Coming Soon
 
-- **Deck**: a sound desk for live events that runs in your browser, fully offline: background music and effects with fades, crossfade, stage hotkeys, BPM and key detection. Originally designed by HoangPham; integrated and adapted by Exomaly.
 - **Epochfold**: screen recording with system audio, microphone and webcam; trim, zoom and export MP4 up to 60 frames per second; a web version (Chrome, Edge) and a Windows version.
 
 ## Software I Designed for My Own Use
