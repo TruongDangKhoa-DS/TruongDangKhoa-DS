@@ -581,10 +581,7 @@
     {
       "slug": "epochfold",
       "name": "Exomaly Epochfold",
-      "note": {
-        "vi": "Chưa phát hành.",
-        "en": "Not released yet."
-      },
+      "url": "https://epochfold.exomaly.com/",
       "accent": "#FF6633",
       "asof": "2026-11-13",
       "tagline": {
@@ -593,14 +590,14 @@
       },
       "summary": {
         "vi": [
-          "Quay màn hình, âm thanh hệ thống, mic và webcam; cắt đoạn, zoom; xuất MP4 tới 60 fps (dự kiến). Chạy trên trình duyệt và trên Windows.",
-          "Video không rời máy: mọi xử lý chạy trên máy người dùng. Không thống kê, không cookie.",
-          "Công nghệ: React 19, TypeScript, WebCodecs và mediabunny; bản Windows dùng Tauri 2. Một giao diện cho cả hai bản."
+          "Quay màn hình, âm thanh hệ thống, mic và webcam; cắt đoạn, zoom; xuất MP4 tới 60 fps. Chạy ngay trong Chrome hoặc Edge trên máy tính, tại epochfold.exomaly.com (từ 15/12/2026).",
+          "Video không rời máy: mọi xử lý chạy trên máy người dùng. Không cookie; chỉ đếm ẩn danh số lượt dùng, không bao giờ gửi video, tên file hay chữ người dùng gõ.",
+          "Công nghệ: React 19, TypeScript, WebCodecs và mediabunny; bản Windows (Tauri 2) làm sau, dùng chung giao diện."
         ],
         "en": [
-          "Records the screen, system audio, mic and webcam; trims and zooms; exports MP4 at up to 60 fps (planned). Runs in the browser and on Windows.",
-          "Video never leaves the device: all processing runs on the user's machine. No analytics, no cookies.",
-          "Technology: React 19, TypeScript, WebCodecs and mediabunny; the Windows version uses Tauri 2. One UI for both versions."
+          "Records the screen, system audio, mic and webcam; trims and zooms; exports MP4 at up to 60 fps. Runs right in Chrome or Edge on a computer, at epochfold.exomaly.com (since 2026-12-15).",
+          "Video never leaves the device: all processing runs on the user's machine. No cookies; only anonymous usage counts, never the video, file names or anything the user types.",
+          "Technology: React 19, TypeScript, WebCodecs and mediabunny; a Windows version (Tauri 2) comes later, with the same UI."
         ]
       },
       "stats": [
