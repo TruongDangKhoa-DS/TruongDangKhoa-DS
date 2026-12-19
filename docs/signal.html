@@ -6,7 +6,7 @@
 <title>Exomaly Signal · Cách làm</title>
 <meta name="description" content="Bảng theo dõi nằm cạnh khung chat trong VS Code: việc đang chạy, lệnh nền, lượng ngữ cảnh đã dùng và các phiên làm việc khác trên máy.">
 <link rel="stylesheet" href="exo-brand/exo-brand.css?v=8e42c1277f">
-<link rel="stylesheet" href="style.css?v=fac4b0bcf3">
+<link rel="stylesheet" href="style.css?v=73adae7759">
 <script src="app.js?v=0a96c21a06"></script>
 <script type="module" src="copymail.js?v=59718eaac8"></script>
 </head>
@@ -26,7 +26,7 @@
 
   <section>
     <h2 class="sec"><span class="n">01</span><span lang="vi">Tóm tắt</span><span lang="en">Summary</span></h2>
-    <ul lang="vi"><li>Bảng cho biết pha hiện tại (chờ, nghĩ, viết, chạy lệnh), danh sách lệnh của lượt và của phiên, lệnh nền, lượng ngữ cảnh đã dùng và tốc độ tăng mỗi lượt, các phiên khác trên máy và thời gian chạy test.</li><li>Dữ liệu không rời máy: mod không gọi mạng, chỉ đọc dữ liệu có sẵn trên máy và ghi một thẻ nhỏ cho mỗi phiên để các phiên thấy nhau.</li><li>Chỉ quan sát: mod không đổi quyết định quyền hay kết quả của bất kỳ lệnh nào. Một file TSX do engine mod của khung chat nạp thẳng; không npm, không bundler, không thư viện ngoài.</li></ul><ul lang="en"><li>The pane shows the current phase (waiting, thinking, writing, running a command), the commands of the turn and of the session, background commands, how much context has been used and how fast it grows per turn, the other sessions on the machine, and test timings.</li><li>Data never leaves the machine: the mod makes no network calls, only reads data already on the machine and writes one small card per session so sessions can see each other.</li><li>Observe only: the mod never changes a permission decision or the result of any command. One TSX file loaded directly by the chat&#x27;s mod engine; no npm, no bundler, no third-party library.</li></ul>
+    <div class="box"><ul lang="vi"><li>Bảng cho biết pha hiện tại (chờ, nghĩ, viết, chạy lệnh), danh sách lệnh của lượt và của phiên, lệnh nền, lượng ngữ cảnh đã dùng và tốc độ tăng mỗi lượt, các phiên khác trên máy và thời gian chạy test.</li><li>Dữ liệu không rời máy: mod không gọi mạng, chỉ đọc dữ liệu có sẵn trên máy và ghi một thẻ nhỏ cho mỗi phiên để các phiên thấy nhau.</li><li>Chỉ quan sát: mod không đổi quyết định quyền hay kết quả của bất kỳ lệnh nào. Một file TSX do engine mod của khung chat nạp thẳng; không npm, không bundler, không thư viện ngoài.</li></ul><ul lang="en"><li>The pane shows the current phase (waiting, thinking, writing, running a command), the commands of the turn and of the session, background commands, how much context has been used and how fast it grows per turn, the other sessions on the machine, and test timings.</li><li>Data never leaves the machine: the mod makes no network calls, only reads data already on the machine and writes one small card per session so sessions can see each other.</li><li>Observe only: the mod never changes a permission decision or the result of any command. One TSX file loaded directly by the chat&#x27;s mod engine; no npm, no bundler, no third-party library.</li></ul></div>
   </section>
 
   <section>
@@ -42,7 +42,7 @@
 
   <section>
     <h2 class="sec"><span class="n">04</span><span lang="vi">Cách kiểm chứng</span><span lang="en">How it is verified</span></h2>
-    <ul lang="vi"><li>159 ca test chạy qua engine mod thật, gồm cả hàm thuần lẫn phần vẽ; kiểm kiểu báo 0 lỗi mới so với baseline.</li><li>Để chắc các test bắt được lỗi, 579 lỗi cài cố ý (510 vào hàm thuần, 69 vào phần vẽ) đều bị bắt; test nào không đỏ thì viết thêm ca.</li><li>Mỗi thay đổi giao diện được xem bằng ảnh chụp bảng thật trong VS Code, vì có lần cả bảng trống mà test hàm thuần không bắt được.</li></ul><ul lang="en"><li>159 tests run through the real mod engine, covering both pure functions and drawing; the type check reports 0 new errors against the baseline.</li><li>To make sure the tests catch real faults, 579 deliberate bugs (510 in pure functions, 69 in drawing) were all caught; any test that stays green gets a new case.</li><li>Every interface change is looked at in a screenshot of the real pane in VS Code, because once the whole pane went blank and the pure-function tests could not catch it.</li></ul>
+    <div class="box"><ul lang="vi"><li>159 ca test chạy qua engine mod thật, gồm cả hàm thuần lẫn phần vẽ; kiểm kiểu báo 0 lỗi mới so với baseline.</li><li>Để chắc các test bắt được lỗi, 579 lỗi cài cố ý (510 vào hàm thuần, 69 vào phần vẽ) đều bị bắt; test nào không đỏ thì viết thêm ca.</li><li>Mỗi thay đổi giao diện được xem bằng ảnh chụp bảng thật trong VS Code, vì có lần cả bảng trống mà test hàm thuần không bắt được.</li></ul><ul lang="en"><li>159 tests run through the real mod engine, covering both pure functions and drawing; the type check reports 0 new errors against the baseline.</li><li>To make sure the tests catch real faults, 579 deliberate bugs (510 in pure functions, 69 in drawing) were all caught; any test that stays green gets a new case.</li><li>Every interface change is looked at in a screenshot of the real pane in VS Code, because once the whole pane went blank and the pure-function tests could not catch it.</li></ul></div>
   </section>
 </main>
 <footer>

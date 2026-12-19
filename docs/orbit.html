@@ -6,7 +6,7 @@
 <title>Exomaly Orbit · Cách làm</title>
 <meta name="description" content="Ứng dụng ở khay hệ thống Windows, chỉ đọc, theo dõi nhánh git, commit chờ push và tiến trình nặng trên một máy, báo qua thông báo Windows và bảng điều khiển 3D.">
 <link rel="stylesheet" href="exo-brand/exo-brand.css?v=8e42c1277f">
-<link rel="stylesheet" href="style.css?v=fac4b0bcf3">
+<link rel="stylesheet" href="style.css?v=73adae7759">
 <script src="app.js?v=0a96c21a06"></script>
 <script type="module" src="copymail.js?v=59718eaac8"></script>
 </head>
@@ -26,7 +26,7 @@
 
   <section>
     <h2 class="sec"><span class="n">01</span><span lang="vi">Tóm tắt</span><span lang="en">Summary</span></h2>
-    <ul lang="vi"><li>Quét các repo git trên máy (nhánh, worktree, commit chờ push, commit chưa gộp), các phiên làm việc đang mở và tiến trình nặng; báo bằng thông báo Windows, cửa sổ bảng điều khiển 3D hai thứ tiếng và một lệnh in trạng thái một dòng.</li><li>Chỉ đọc và chạy hoàn toàn trên máy: app không push, không fetch, không xoá nhánh, không dừng tiến trình, không mở kết nối mạng.</li><li>Electron, JavaScript thuần có chú thích kiểu (JSDoc), Three.js và trình test có sẵn của Node; mọi quy tắc của dự án đều có một kiểm tra tự động.</li></ul><ul lang="en"><li>Scans the git repositories on the machine (branches, worktrees, commits waiting to be pushed, unmerged commits), the open work sessions and heavy processes; reports through Windows notifications, a bilingual 3D dashboard window and a one-line status command.</li><li>Read-only and fully local: the app never pushes, fetches, deletes branches or stops processes, and opens no network connection.</li><li>Electron, plain JavaScript with type annotations (JSDoc), Three.js and Node&#x27;s built-in test runner; every project rule has an automated check.</li></ul>
+    <div class="box"><ul lang="vi"><li>Quét các repo git trên máy (nhánh, worktree, commit chờ push, commit chưa gộp), các phiên làm việc đang mở và tiến trình nặng; báo bằng thông báo Windows, cửa sổ bảng điều khiển 3D hai thứ tiếng và một lệnh in trạng thái một dòng.</li><li>Chỉ đọc và chạy hoàn toàn trên máy: app không push, không fetch, không xoá nhánh, không dừng tiến trình, không mở kết nối mạng.</li><li>Electron, JavaScript thuần có chú thích kiểu (JSDoc), Three.js và trình test có sẵn của Node; mọi quy tắc của dự án đều có một kiểm tra tự động.</li></ul><ul lang="en"><li>Scans the git repositories on the machine (branches, worktrees, commits waiting to be pushed, unmerged commits), the open work sessions and heavy processes; reports through Windows notifications, a bilingual 3D dashboard window and a one-line status command.</li><li>Read-only and fully local: the app never pushes, fetches, deletes branches or stops processes, and opens no network connection.</li><li>Electron, plain JavaScript with type annotations (JSDoc), Three.js and Node&#x27;s built-in test runner; every project rule has an automated check.</li></ul></div>
   </section>
 
   <section>
@@ -42,7 +42,7 @@
 
   <section>
     <h2 class="sec"><span class="n">04</span><span lang="vi">Cách kiểm chứng</span><span lang="en">How it is verified</span></h2>
-    <ul lang="vi"><li>954 test tự động phủ lõi quét, app khay, cửa sổ 3D và hai thứ tiếng; chạy khoảng 15 giây lúc máy rảnh.</li><li>Mỗi bộ kiểm có lỗi cài cố ý phải bị bắt: 56 lỗi vào luật cảnh báo, 95 vào cửa sổ 3D, 36 vào phần tự chạy khi đăng nhập, 7 ca thử tốc độ lệnh một dòng.</li><li>Luật cảnh báo có 119 ca do tác giả duyệt; cửa sổ 3D được chụp ảnh ở ba chế độ trong Chrome headless để so với ảnh chuẩn.</li><li>Ứng dụng chạy trên máy, không có trang web để kiểm.</li></ul><ul lang="en"><li>954 automated tests cover the scanning core, the tray app, the 3D window and both languages; about 15 seconds on an idle machine.</li><li>Each check has deliberately planted bugs it must catch: 56 in the alert rules, 95 in the 3D window, 36 in the start-at-sign-in code, 7 speed checks of the one-line command.</li><li>The alert rules have 119 author-approved cases; the 3D window is screenshotted in three modes in headless Chrome and compared with reference images.</li><li>The app runs locally; there is no website to check.</li></ul>
+    <div class="box"><ul lang="vi"><li>954 test tự động phủ lõi quét, app khay, cửa sổ 3D và hai thứ tiếng; chạy khoảng 15 giây lúc máy rảnh.</li><li>Mỗi bộ kiểm có lỗi cài cố ý phải bị bắt: 56 lỗi vào luật cảnh báo, 95 vào cửa sổ 3D, 36 vào phần tự chạy khi đăng nhập, 7 ca thử tốc độ lệnh một dòng.</li><li>Luật cảnh báo có 119 ca do tác giả duyệt; cửa sổ 3D được chụp ảnh ở ba chế độ trong Chrome headless để so với ảnh chuẩn.</li><li>Ứng dụng chạy trên máy, không có trang web để kiểm.</li></ul><ul lang="en"><li>954 automated tests cover the scanning core, the tray app, the 3D window and both languages; about 15 seconds on an idle machine.</li><li>Each check has deliberately planted bugs it must catch: 56 in the alert rules, 95 in the 3D window, 36 in the start-at-sign-in code, 7 speed checks of the one-line command.</li><li>The alert rules have 119 author-approved cases; the 3D window is screenshotted in three modes in headless Chrome and compared with reference images.</li><li>The app runs locally; there is no website to check.</li></ul></div>
   </section>
 </main>
 <footer>

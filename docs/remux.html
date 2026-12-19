@@ -6,7 +6,7 @@
 <title>Exomaly Remux · Cách làm</title>
 <meta name="description" content="Sửa container của file MP4 trước khi đăng lên TikTok, hình và tiếng giữ nguyên từng byte.">
 <link rel="stylesheet" href="exo-brand/exo-brand.css?v=8e42c1277f">
-<link rel="stylesheet" href="style.css?v=fac4b0bcf3">
+<link rel="stylesheet" href="style.css?v=73adae7759">
 <script src="app.js?v=0a96c21a06"></script>
 <script type="module" src="copymail.js?v=59718eaac8"></script>
 </head>
@@ -26,7 +26,7 @@
 
   <section>
     <h2 class="sec"><span class="n">01</span><span lang="vi">Tóm tắt</span><span lang="en">Summary</span></h2>
-    <ul lang="vi"><li>Không mã hoá lại: dữ liệu hình và tiếng của file ra bằng đúng file vào, từng byte, nên chất lượng không bao giờ đổi.</li><li>Hình và tiếng không rời máy: chỉ phần chỉ mục của file (khối moov) được gửi qua HTTPS tới máy chủ, xử lý trong bộ nhớ và không lưu.</li><li>Không framework, không bước build. Phông chữ tự lưu, trang không gọi Google Fonts.</li></ul><ul lang="en"><li>No re-encoding: the picture and sound data of the output equal the input byte for byte, so quality never changes.</li><li>Picture and sound never leave the device: only the file&#x27;s index (the moov box) goes over HTTPS to the server, is processed in memory and is not stored.</li><li>No framework, no build step. Fonts are self-hosted, the page makes no call to Google Fonts.</li></ul>
+    <div class="box"><ul lang="vi"><li>Không mã hoá lại: dữ liệu hình và tiếng của file ra bằng đúng file vào, từng byte, nên chất lượng không bao giờ đổi.</li><li>Hình và tiếng không rời máy: chỉ phần chỉ mục của file (khối moov) được gửi qua HTTPS tới máy chủ, xử lý trong bộ nhớ và không lưu.</li><li>Không framework, không bước build. Phông chữ tự lưu, trang không gọi Google Fonts.</li></ul><ul lang="en"><li>No re-encoding: the picture and sound data of the output equal the input byte for byte, so quality never changes.</li><li>Picture and sound never leave the device: only the file&#x27;s index (the moov box) goes over HTTPS to the server, is processed in memory and is not stored.</li><li>No framework, no build step. Fonts are self-hosted, the page makes no call to Google Fonts.</li></ul></div>
   </section>
 
   <section>
@@ -42,7 +42,7 @@
 
   <section>
     <h2 class="sec"><span class="n">04</span><span lang="vi">Cách kiểm chứng</span><span lang="en">How it is verified</span></h2>
-    <ul lang="vi"><li>190 test Node và 22 test Python phủ xử lý file, máy chủ, cửa hàng và các quy tắc dự án.</li><li>Luồng trên trang được kiểm trong Chrome thật: chỉ phần chỉ mục được gửi và kết quả khớp từng byte với bản gốc.</li><li>API được kiểm trong môi trường chạy cục bộ với cơ sở dữ liệu cục bộ.</li></ul><ul lang="en"><li>190 Node tests and 22 Python tests cover file processing, the server, the shop and the project rules.</li><li>The page flow is checked in a real Chrome: only the index is sent and the output matches the original byte for byte.</li><li>The API is checked in a local runtime with a local database.</li></ul>
+    <div class="box"><ul lang="vi"><li>190 test Node và 22 test Python phủ xử lý file, máy chủ, cửa hàng và các quy tắc dự án.</li><li>Luồng trên trang được kiểm trong Chrome thật: chỉ phần chỉ mục được gửi và kết quả khớp từng byte với bản gốc.</li><li>API được kiểm trong môi trường chạy cục bộ với cơ sở dữ liệu cục bộ.</li></ul><ul lang="en"><li>190 Node tests and 22 Python tests cover file processing, the server, the shop and the project rules.</li><li>The page flow is checked in a real Chrome: only the index is sent and the output matches the original byte for byte.</li><li>The API is checked in a local runtime with a local database.</li></ul></div>
   </section>
 </main>
 <footer>

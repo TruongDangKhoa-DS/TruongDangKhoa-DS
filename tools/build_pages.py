@@ -91,12 +91,12 @@ def shell(title: str, description: str, accent: str, body: str, back: bool = Tru
 
 
 def list_block(items: dict[str, list[str]]) -> str:
-    """A bullet list in both languages."""
+    """A bullet list in both languages, in one frame."""
     parts: list[str] = []
     for lang in LANGS:
         lis = "".join(f"<li>{esc(line)}</li>" for line in items[lang])
         parts.append(f'<ul lang="{lang}">{lis}</ul>')
-    return "".join(parts)
+    return f'<div class="box">{"".join(parts)}</div>'
 
 
 def render_stats(stats: list[dict[str, Any]]) -> str:
