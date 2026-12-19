@@ -22,6 +22,8 @@ SITE_NAME = "Truong Dang Khoa — Exomaly"
 AUTHOR = "Truong Dang Khoa"
 FACEBOOK = "https://www.facebook.com/Exomaly"
 EMAIL = "tdk.exomaly@gmail.com"
+BRAND_SLUG = "home"  # the Exomaly brand itself: its bars and dot take the Neon band (style.css .brand)
+BRAND_ACCENT = "#19E6FF"  # the band's cyan, used where one colour is needed
 
 Text = dict[str, str]
 
@@ -54,8 +56,9 @@ def stamped(rel: str) -> str:
     return f"{rel}?v={digest}"
 
 
-def shell(title: str, description: str, accent: str, body: str, back: bool = True) -> str:
-    """Wrap a page body in the shared document skeleton; `back` adds the link to the product list."""
+def shell(title: str, description: str, accent: str, body: str, back: bool = True, brand: bool = False) -> str:
+    """Wrap a page body in the shared document skeleton; `back` adds the link to the product list, `brand` paints the
+    page's bars with the brand band."""
     back_link = f'<a class="back" href="index.html">{both("Tất cả sản phẩm", "All products")}</a>' if back else ""
     return f"""<!doctype html>
 <html lang="vi" data-lang="vi">
@@ -69,7 +72,7 @@ def shell(title: str, description: str, accent: str, body: str, back: bool = Tru
 <script src="{stamped("app.js")}"></script>
 <script type="module" src="{stamped("copymail.js")}"></script>
 </head>
-<body style="--accent: {esc(accent)}">
+<body{' class="brand"' if brand else ""} style="--accent: {esc(accent)}">
 <header class="top">
   <a class="home" href="index.html"><span class="exo-word">Exomaly</span></a>
   {back_link}
@@ -173,13 +176,14 @@ def render_product(product: dict[str, Any]) -> str:
     {list_block(product["verify"])}
   </section>
 </main>"""
-    return shell(f"{name} · Cách làm", product["tagline"]["vi"], str(product["accent"]), body)
+    return shell(f"{name} · Cách làm", product["tagline"]["vi"], str(product["accent"]), body,
+                 brand=product["slug"] == BRAND_SLUG)
 
 
 def render_index(products: list[dict[str, Any]]) -> str:
     """Landing page listing every product."""
     cards = "".join(
-        f'<a class="card" href="{esc(p["slug"])}.html" style="--accent: {esc(p["accent"])}">'
+        f'<a class="card{" brand" if p["slug"] == BRAND_SLUG else ""}" href="{esc(p["slug"])}.html" style="--accent: {esc(p["accent"])}">'
         f'<h2 class="dot">{esc(p["name"])}</h2>'
         f'<p>{both_text(p["tagline"])}</p>'
         f'<span class="go">{both("Xem cách làm", "See how it is built")}</span></a>'
@@ -193,7 +197,7 @@ def render_index(products: list[dict[str, Any]]) -> str:
     )}</p>
   <div class="cards">{cards}</div>
 </main>"""
-    return shell(f"{SITE_NAME} · Cách làm", "Cách các sản phẩm Exomaly được làm", "#8B5CF6", body, back=False)
+    return shell(f"{SITE_NAME} · Cách làm", "Cách các sản phẩm Exomaly được làm", BRAND_ACCENT, body, back=False)
 
 
 def main() -> int:
