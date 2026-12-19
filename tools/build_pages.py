@@ -1,10 +1,13 @@
 """Builds the public "how it is built" pages (docs/*.html) from src/content.json.
 
 Run from anywhere:  python tools/build_pages.py
-Writes docs/index.html and one docs/<slug>.html per product. docs/style.css and docs/app.js are hand-written.
+Writes docs/index.html and one docs/<slug>.html per product. docs/style.css, docs/app.js, docs/copymail.js, docs/fonts/ and
+docs/exo-brand/ (the shared Exomaly brand word, copied as is) are hand-written; every CSS/JS link gets ?v=<sha1 of the file>
+so a changed file has a new address. Edit those files before running this.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import sys
@@ -16,6 +19,7 @@ SRC = ROOT / "src" / "content.json"
 OUT = ROOT / "docs"
 LANGS = ("vi", "en")
 SITE_NAME = "Truong Dang Khoa — Exomaly"
+AUTHOR = "Truong Dang Khoa"
 FACEBOOK = "https://www.facebook.com/Exomaly"
 EMAIL = "tdk.exomaly@gmail.com"
 
@@ -44,9 +48,15 @@ def stat_value(raw: Any) -> Text:
     return {"vi": str(raw), "en": str(raw)}
 
 
+def stamped(rel: str) -> str:
+    """The file's address under docs/ with ?v=<first 10 hex of its sha1>; raises OSError when the file is missing."""
+    digest = hashlib.sha1((OUT / rel).read_bytes()).hexdigest()[:10]
+    return f"{rel}?v={digest}"
+
+
 def shell(title: str, description: str, accent: str, body: str, back: bool = True) -> str:
     """Wrap a page body in the shared document skeleton; `back` adds the link to the product list."""
-    back_link = f'<a class="back" href="index.html">{both("← Tất cả sản phẩm", "← All products")}</a>' if back else "<span></span>"
+    back_link = f'<a class="back" href="index.html">{both("Tất cả sản phẩm", "All products")}</a>' if back else ""
     return f"""<!doctype html>
 <html lang="vi" data-lang="vi">
 <head>
@@ -54,11 +64,14 @@ def shell(title: str, description: str, accent: str, body: str, back: bool = Tru
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<link rel="stylesheet" href="style.css">
-<script src="app.js"></script>
+<link rel="stylesheet" href="{stamped("exo-brand/exo-brand.css")}">
+<link rel="stylesheet" href="{stamped("style.css")}">
+<script src="{stamped("app.js")}"></script>
+<script type="module" src="{stamped("copymail.js")}"></script>
 </head>
 <body style="--accent: {esc(accent)}">
 <header class="top">
+  <a class="home" href="index.html"><span class="exo-word">Exomaly</span></a>
   {back_link}
   <div class="langs" role="group" aria-label="Language">
     <button type="button" data-set-lang="vi">VI</button>
@@ -68,8 +81,9 @@ def shell(title: str, description: str, accent: str, body: str, back: bool = Tru
 {body}
 <footer>
   <p>{both("Mã nguồn các sản phẩm nằm ở kho riêng tư.", "Source code is kept in private repositories.")}</p>
-  <p>{both("Liên hệ", "Contact")}: <a href="{FACEBOOK}">Facebook</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-  <p class="brand">{esc(SITE_NAME)}</p>
+  <p>{both("Liên hệ", "Contact")}: <a href="{FACEBOOK}">Facebook</a>, <span class="mailrow"><button type="button" class="mail" data-copy="{EMAIL}">{EMAIL}</button><span class="copied" role="status" aria-live="polite"></span></span></p>
+  <p class="exo-madeby"><span class="exo-madeby-product">{esc(AUTHOR)}</span> <span>{both("làm ra", "builds")}</span>
+    <a class="exo-parent" href="https://exomaly.com/"><span class="exo-planet" aria-hidden="true"></span><span class="exo-word">Exomaly</span></a></p>
 </footer>
 </body>
 </html>
@@ -110,18 +124,23 @@ def render_decisions(decisions: list[dict[str, Text | dict[str, str]]]) -> str:
             f'<dt>{both("Phương án đã loại", "Rejected alternative")}</dt><dd>{both_text(dec["alt"])}</dd></dl>'
             "</article>"
         )
-    return "".join(cards)
+    return f'<div class="decs">{"".join(cards)}</div>'
 
 
 def render_access(product: dict[str, Any]) -> str:
     """Open-the-product button when the product has an address, else its status note (not released, personal use...)."""
     url = product.get("url")
     if url:
-        return f'<p><a class="cta" href="{esc(url)}">{both("Mở sản phẩm", "Open the product")} →</a></p>'
+        return f'<a class="cta" href="{esc(url)}">{both("Mở sản phẩm", "Open the product")}</a>'
     note = product.get("note")
     if note:
-        return f'<p class="tagline">{both_text(note)}</p>'
+        return f'<p class="status">{both_text(note)}</p>'
     return ""
+
+
+def section_title(number: int, vi: str, en: str) -> str:
+    """A product page's section heading: its two-digit number, then the title in both languages."""
+    return f'<h2 class="sec"><span class="n">{number:02d}</span>{both(vi, en)}</h2>'
 
 
 def render_product(product: dict[str, Any]) -> str:
@@ -129,29 +148,28 @@ def render_product(product: dict[str, Any]) -> str:
     name = str(product["name"])
     asof = str(product["asof"])
     body = f"""<main>
-  <p class="eyebrow">{both("Cách sản phẩm này được làm", "How this product is built")}</p>
-  <h1>{esc(name)}</h1>
+  <h1 class="dot">{esc(name)}</h1>
   <p class="tagline">{both_text(product["tagline"])}</p>
   {render_access(product)}
 
   <section>
-    <h2><span class="n">1</span>{both("Tóm tắt", "Summary")}</h2>
+    {section_title(1, "Tóm tắt", "Summary")}
     {list_block(product["summary"])}
   </section>
 
   <section>
-    <h2><span class="n">2</span>{both("Số liệu", "By the numbers")}</h2>
+    {section_title(2, "Số liệu", "By the numbers")}
     {render_stats(product["stats"])}
     <p class="asof">{both(f"Số liệu lấy từ các lần chạy thật, tính đến {esc(asof)}.", f"Figures come from real runs, as of {esc(asof)}.")}</p>
   </section>
 
   <section>
-    <h2><span class="n">3</span>{both("Quyết định thiết kế", "Design decisions")}</h2>
+    {section_title(3, "Quyết định thiết kế", "Design decisions")}
     {render_decisions(product["decisions"])}
   </section>
 
   <section>
-    <h2><span class="n">4</span>{both("Cách kiểm chứng", "How it is verified")}</h2>
+    {section_title(4, "Cách kiểm chứng", "How it is verified")}
     {list_block(product["verify"])}
   </section>
 </main>"""
@@ -162,13 +180,12 @@ def render_index(products: list[dict[str, Any]]) -> str:
     """Landing page listing every product."""
     cards = "".join(
         f'<a class="card" href="{esc(p["slug"])}.html" style="--accent: {esc(p["accent"])}">'
-        f'<h2>{esc(p["name"])}</h2>'
+        f'<h2 class="dot">{esc(p["name"])}</h2>'
         f'<p>{both_text(p["tagline"])}</p>'
-        f'<span class="go">{both("Xem cách làm", "See how it is built")} →</span></a>'
+        f'<span class="go">{both("Xem cách làm", "See how it is built")}</span></a>'
         for p in products
     )
     body = f"""<main>
-  <p class="eyebrow">{esc(SITE_NAME)}</p>
   <h1>{both("Các sản phẩm Exomaly được làm như thế nào", "How the Exomaly products are built")}</h1>
   <p class="tagline">{both(
         "Mỗi sản phẩm có một trang ngắn: tóm tắt, số liệu thật, các quyết định thiết kế kèm phương án đã loại, và cách kiểm chứng.",

@@ -7,21 +7,21 @@
       "accent": "#8B5CF6",
       "asof": "2026-11-02",
       "tagline": {
-        "vi": "Trang chủ thương hiệu: một hệ hành tinh 3D (Three.js 0.186.1), mỗi công cụ là một hành tinh trôi quanh Exomaly, kèm dòng thời tiết nơi bạn đứng.",
-        "en": "Brand home page: a 3D planetary system (Three.js 0.186.1) where each tool is a planet drifting round Exomaly, with a weather line for where you are."
+        "vi": "Trang chủ thương hiệu: một hệ hành tinh 3D (Three.js 0.186.1), mỗi công cụ là một hành tinh trôi quanh Exomaly.",
+        "en": "Brand home page: a 3D planetary system (Three.js 0.186.1) where each tool is a planet drifting round Exomaly."
       },
       "summary": {
         "vi": [
           "Một trang tĩnh (HTML, CSS, JavaScript thuần, Three.js 0.186.1 tự lưu), không cookie, không tải gì từ máy chủ khác khi mở trang: phông chữ tự lưu và cắt nhỏ chỉ còn các ký tự thật sự dùng (khoảng 160 KB), video YouTube chỉ tải khi khách bấm.",
-          "Màn hình đầu là một hệ hành tinh 3D: Exomaly ở giữa làm nguồn sáng, năm công cụ là năm hành tinh trôi tự do quanh nó, một điểm sáng Anomaly với đuôi bụi bay như tàu thăm dò từ hành tinh này sang hành tinh khác; chạm một hành tinh để xem giới thiệu và đi tới công cụ.",
-          "Danh sách sáu đường dẫn thật vừa là dữ liệu của cảnh 3D vừa là trang dự phòng: không JavaScript, không WebGL, chế độ tiết kiệm dữ liệu hay máy chậm thì khách vẫn có đủ đường dẫn.",
-          "Dòng thời tiết nơi khách đứng: vị trí cấp thành phố (làm tròn 0,1 độ) do hạ tầng cung cấp nên không hiện hộp xin quyền, thời tiết lấy từ MET Norway (CC BY 4.0) và lưu tạm 30 phút. Tôn trọng chế độ giảm chuyển động của hệ điều hành; thống kê lượt xem tự làm và được nói rõ ở chân trang."
+          "Màn hình đầu là một hệ hành tinh 3D: Exomaly ở giữa làm nguồn sáng, bảy công cụ là bảy hành tinh trôi tự do quanh nó, một điểm sáng Anomaly với đuôi bụi bay như tàu thăm dò từ hành tinh này sang hành tinh khác; chạm một hành tinh để xem giới thiệu và đi tới công cụ.",
+          "Danh sách bảy đường dẫn thật vừa là dữ liệu của cảnh 3D vừa là trang dự phòng: không JavaScript, không WebGL, chế độ tiết kiệm dữ liệu hay máy chậm thì khách vẫn có đủ đường dẫn.",
+          "Tôn trọng chế độ giảm chuyển động của hệ điều hành; thống kê lượt xem tự làm và được nói rõ ở chân trang."
         ],
         "en": [
           "A static page (plain HTML, CSS, JavaScript, a self-hosted Three.js 0.186.1), no cookies, nothing loaded from another server when the page opens: self-hosted fonts cut down to the characters actually used (about 160 KB), and the YouTube video loads only when the visitor clicks.",
-          "The first screen is a 3D planetary system: Exomaly in the middle as the light, the five tools as five planets drifting freely round it, and an Anomaly point of light with a dust tail flying like a probe from planet to planet; tap a planet to read about the tool and go to it.",
-          "A list of six real links is both the data of the 3D scene and the fallback page: with no JavaScript, no WebGL, Data Saver on or a slow device, the visitor still has every link.",
-          "A weather line for where the visitor is: a city-level position (rounded to 0.1 degree) supplied by the hosting layer, so there is no permission prompt; weather from MET Norway (CC BY 4.0), cached for 30 minutes. Respects the operating system's reduced-motion setting; visit statistics are home-made and disclosed in the footer."
+          "The first screen is a 3D planetary system: Exomaly in the middle as the light, the seven tools as seven planets drifting freely round it, and an Anomaly point of light with a dust tail flying like a probe from planet to planet; tap a planet to read about the tool and go to it.",
+          "A list of seven real links is both the data of the 3D scene and the fallback page: with no JavaScript, no WebGL, Data Saver on or a slow device, the visitor still has every link.",
+          "Respects the operating system's reduced-motion setting; visit statistics are home-made and disclosed in the footer."
         ]
       },
       "stats": [
@@ -29,20 +29,9 @@
         {"v": "14 × 3", "vi": "ca kiểm trang chủ trên ba trình duyệt (Chromium, WebKit, Firefox), ba lần xanh liền; 15 lỗi cài cố ý, mỗi lỗi làm đỏ đúng ca của nó", "en": "home page cases on three browsers (Chromium, WebKit, Firefox), green three times in a row; 15 planted bugs, each turns its own case red"},
         {"v": "38/38", "vi": "kiểm tra đường bay và đuôi bụi của Anomaly, 12 hạt giống × 2 phút mô phỏng trong 1,3 giây; 13/13 lỗi cài cố ý bị bắt", "en": "checks of the Anomaly's flight and dust tail, 12 seeds × 2 min simulated in 1.3 s; 13/13 planted bugs caught"},
         {"v": "70/70", "vi": "kiểm tra thống kê lượt xem và API quản trị", "en": "visit statistics and admin API checks"},
-        {"v": {"vi": "≤ 2 phút", "en": "≤ 2 min"}, "vi": "sai số giờ mặt trời mọc và lặn so với dữ liệu thật ở 5 thành phố", "en": "sunrise and sunset error against real data for 5 cities"},
         {"v": "46.871", "vi": "dòng code (JavaScript, Python, CSS, HTML; không tính thư viện 3D)", "en": "lines of code (JavaScript, Python, CSS, HTML; 3D library not counted)"}
       ],
       "decisions": [
-        {
-          "what": {"vi": "Thời tiết từ MET Norway, gọi qua máy chủ, lưu tạm 30 phút", "en": "Weather from MET Norway, called through the server, cached for 30 minutes"},
-          "why": {"vi": "Giấy phép CC BY 4.0 cho phép trang thương mại, chỉ cần ghi nguồn", "en": "The CC BY 4.0 licence allows a commercial site with credit"},
-          "alt": {"vi": "Open-Meteo (điều khoản chỉ cho phép phi thương mại)", "en": "Open-Meteo (its terms allow non-commercial use only)"}
-        },
-        {
-          "what": {"vi": "Vị trí cấp thành phố do hạ tầng cung cấp", "en": "City-level position supplied by the hosting layer"},
-          "why": {"vi": "Không hiện hộp hỏi quyền vị trí", "en": "No location permission prompt"},
-          "alt": {"vi": "Hỏi vị trí của trình duyệt", "en": "Asking for the browser's location"}
-        },
         {
           "what": {"vi": "Phông chữ tự lưu trong repo", "en": "Fonts self-hosted in the repo"},
           "why": {"vi": "Trang không gửi địa chỉ IP của khách tới Google", "en": "The page does not send visitors' IP addresses to Google"},
@@ -59,7 +48,7 @@
           "alt": {"vi": "Giữ bản thư viện cũ; tải phông đầy đủ", "en": "Staying on the old library version; loading the full fonts"}
         },
         {
-          "what": {"vi": "Danh sách sáu đường dẫn thật vừa là dữ liệu của cảnh 3D vừa là trang dự phòng", "en": "One list of six real links is both the 3D scene's data and the fallback page"},
+          "what": {"vi": "Danh sách bảy đường dẫn thật vừa là dữ liệu của cảnh 3D vừa là trang dự phòng", "en": "One list of seven real links is both the 3D scene's data and the fallback page"},
           "why": {"vi": "Không JavaScript, không WebGL hay máy chậm thì khách vẫn tới được công cụ, và không có mã dự phòng riêng để lệch nhau", "en": "Without JavaScript or WebGL, or on a slow device, the visitor still reaches the tools, and there is no separate fallback to drift out of step"},
           "alt": {"vi": "Một trang dự phòng viết riêng", "en": "A separately written fallback page"}
         },
@@ -72,12 +61,10 @@
       "verify": {
         "vi": [
           "Trang được kiểm trong Chrome thật: hệ hành tinh, điểm sáng Anomaly, các bản dự phòng, hai ngôn ngữ và màn hình điện thoại giả lập.",
-          "Công thức giờ mặt trời mọc và lặn được đối chiếu với dữ liệu thật ở 5 thành phố.",
           "Mỗi quy tắc của dự án có một kiểm tra tự động, và kiểm tra đó được chứng minh bằng cách cài lỗi cố ý cho nó bắt."
         ],
         "en": [
           "The page is checked in a real Chrome: the planetary system, the Anomaly light, the fallbacks, both languages and emulated phone screens.",
-          "The sunrise and sunset formula is compared with real data for 5 cities.",
           "Each project rule has an automatic check, and each check is proven by a deliberate mistake it must catch."
         ]
       }

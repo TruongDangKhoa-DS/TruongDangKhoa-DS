@@ -1,0 +1,108 @@
+/* Exomaly brand kit (bản gốc: ~/.claude/skills/newproject/templates/exo-brand/; chép NGUYÊN VĂN vào mỗi sản phẩm, không sửa tại chỗ:
+   Ops_Exomaly/checks/brand_word_check.py báo lệch). Bốn thứ:
+   1. .exo-word  chữ "Exomaly" ở vị trí thương hiệu (tiêu đề, đầu trang, Developed by, dòng ghi công): Unbounded 800 (giữ nguyên hoa/thường như viết; chip .exo-parent in hoa),
+                 dải "Neon sâu" chạy xuyên qua chữ, như .title của Home_Exomaly (home.css: --rgb-stops, rgbflow).
+                 Chữ neon chìm trên nền sáng hoặc nền màu: luôn đặt trên nền tối (.exo-plate, .exo-parent, hoặc nền tối sẵn có).
+   2. .exo-plate một ô tối nhỏ bọc .exo-word khi nền xung quanh sáng hoặc có màu.
+   3. .exo-madeby dòng chân trang "<Tên sản phẩm> là sản phẩm của / is a product of [hành tinh Exomaly] EXOMALY" dẫn về https://exomaly.com/ .
+   4. .exo-orb   logo hành tinh tự xoay như trên trang chủ (lớp ảnh của sản phẩm do Home_Exomaly tools/render_planet_logo.py dựng; README.md);
+                 .exo-orb-head = logo đầu trang, quả cầu cùng đường kính ở mọi sản phẩm (88 px màn rộng; luật ở cuối file).
+   Phông Unbounded 800 tự lưu cạnh file này (chỉ chữ cần, giấy phép SIL OFL: Unbounded-OFL.txt); thiếu phông thì dùng phông hệ thống,
+   dòng không vỡ. text-shadow: none vì bóng chữ của trang lọt qua lớp chữ trong suốt và làm chữ tối. prefers-reduced-motion: dải đứng yên nhưng giữ màu. Đổi file này thì tăng ?v= ở link và ở url() bên dưới. */
+/* tên họ phông riêng ('Exomaly Unbounded'): sản phẩm nào đã tự lưu Unbounded đủ dấu tiếng Việt thì không bị bản cắt này đè lên */
+@font-face { font-family: 'Exomaly Unbounded'; font-style: normal; font-weight: 800; font-display: swap; src: url(unbounded-800-latin.woff2?v=1) format('woff2'); }
+
+:root {
+  /* "Neon sâu": toàn sắc lạnh, không hồng/đỏ/cam/vàng; điểm cuối = điểm đầu để vòng lặp liền (Home_Exomaly home.css) */
+  --exo-word-stops: #c6ff00, #05ffa1, #19e6ff, #3b82ff, #8b5cf6, #b44dff, #8b5cf6, #3b82ff, #19e6ff, #05ffa1, #c6ff00;
+  --exo-word-night: #05040a;
+  --exo-parent-border: rgba(25, 230, 255, 0.55);
+}
+
+/* padding dọc để lớp tô không cắt dấu và đáy chữ (background-clip: text chỉ tô trong hộp của phần tử) */
+.exo-word {
+  display: inline-block; padding: 0.2em 0.05em; font: 800 1em/1 'Exomaly Unbounded', 'Unbounded', system-ui, sans-serif; letter-spacing: 0.02em;
+  text-transform: none; text-decoration: none; white-space: nowrap;
+  background: linear-gradient(90deg, var(--exo-word-stops)); background-size: 200% 100%; background-repeat: repeat;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  text-shadow: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); animation: exo-word-flow 5s linear infinite;
+}
+@keyframes exo-word-flow { to { background-position: 200% 0; } }
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .exo-word { background: none; -webkit-text-fill-color: currentColor; color: #19e6ff; }
+}
+@media (prefers-reduced-motion: reduce) { .exo-word { animation: none; } }
+@media (forced-colors: active) { .exo-word { background: none; -webkit-text-fill-color: CanvasText; color: CanvasText; filter: none; animation: none; } }
+
+.exo-plate {
+  display: inline-flex; align-items: center; padding: 0.15em 0.6em; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0.5em;
+  background: var(--exo-word-night); vertical-align: middle;
+}
+.exo-plate .exo-word { padding-block: 0.1em; }
+
+.exo-madeby { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: fit-content; max-width: 100%; margin: 18px 0 0; font-weight: 600; }
+.exo-madeby-product { font-weight: 800; }
+/* ".exo-madeby .exo-parent" thắng được "a" và ".foot a" của trang (gạch chân, màu liên kết) */
+.exo-madeby .exo-parent {
+  display: inline-flex; align-items: center; gap: 14px; padding: 4px 18px 4px 6px; border: 2px solid var(--exo-parent-border); border-radius: 12px;
+  background: linear-gradient(rgba(6, 3, 14, 0.35), rgba(6, 3, 14, 0.35)), url(exomaly-space.webp?v=1) center / cover #0b0618;
+  text-decoration: none; text-shadow: none; transition: border-color 0.15s, box-shadow 0.15s;
+}
+/* Quả cầu Exomaly tự xoay (thuần CSS, không JS): bản đồ bề mặt của hành tinh Exomaly ở Home (exo-planet-map.webp, 512x256, liền mép) rộng gấp
+   đôi quả cầu nên một vòng cuộn = một vòng quay; mặt trôi trái -> phải như hành tinh trên trang chủ (chủ dự án 28/11/2026); ::after phủ ánh
+   sáng và rìa tối cho ra khối cầu; quầng tím như hành tinh ở Home. prefers-reduced-motion: đứng yên. */
+.exo-madeby .exo-planet {
+  --exo-planet-size: 52px; position: relative; display: block; flex: none; overflow: hidden; width: var(--exo-planet-size); height: var(--exo-planet-size); border-radius: 50%;
+  background: #1a0a2e url(exo-planet-map.webp?v=1) 0 0 / 200% 100% repeat-x; box-shadow: 0 0 10px rgba(168, 85, 247, 0.65);
+  filter: brightness(1.35) saturate(1.25); animation: exo-planet-spin 28s linear infinite;
+}
+.exo-madeby .exo-planet::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.3), transparent 36%), radial-gradient(circle at 50% 50%, transparent 55%, rgba(2, 0, 10, 0.5) 100%);
+}
+@keyframes exo-planet-spin { to { background-position: calc(var(--exo-planet-size) * 2) 0; } }
+.exo-madeby .exo-parent .exo-word { font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase; }
+.exo-madeby .exo-parent:hover, .exo-madeby .exo-parent:focus-visible { border-color: #19e6ff; box-shadow: 0 0 14px rgba(25, 230, 255, 0.45); text-decoration: none; text-shadow: none; }
+.exo-madeby .exo-parent:hover .exo-word, .exo-madeby .exo-parent:focus-visible .exo-word { filter: drop-shadow(0 0 8px rgba(25, 230, 255, 0.6)); }
+.exo-madeby .exo-parent:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .exo-madeby .exo-parent { transition: none; } .exo-madeby .exo-planet { animation: none; } }
+@media (max-width: 480px) { .exo-madeby .exo-planet { --exo-planet-size: 40px; } .exo-madeby .exo-parent .exo-word { font-size: 16px; } }
+
+/* 4. .exo-orb: logo hành tinh tự xoay (HP1-6/SPIN, chủ dự án 28/11/2026: mọi logo trên trang quay như hành tinh trên trang chủ; cách C).
+   Lớp ảnh (<tên>-orb-map / -back / -front / -shade / -glow.webp) và số (<tên>-orb.json) do Home_Exomaly tools/render_planet_logo.py dựng
+   từ chính trang chủ; trang đặt chúng bằng biến CSS ở thuộc tính style (đường dẫn bắt đầu bằng "/", README.md). Quả cầu = (bản đồ x bóng
+   + gloss x bản đồ x bản đồ + viền) x gain = đúng công thức shader của trang (t*A + t*t*G + B), chỉ khác bản đồ phẳng (dải mây thẳng).
+   Mặt trôi trái -> phải như trang chủ, một vòng --exo-orb-period. prefers-reduced-motion, forced-colors: đứng yên, khung đứng yên là
+   mặt của ảnh tĩnh. plus-lighter = cộng sáng như shader (trình duyệt chưa có thì screen). */
+.exo-orb {
+  --exo-orb-size: 48px; --exo-orb-fill: 0.86; --exo-orb-lean: -17.19deg; --exo-orb-gain: 1; --exo-orb-gloss: 0; --exo-orb-period: 28s;
+  --exo-orb-d: calc(var(--exo-orb-size) * var(--exo-orb-fill));
+  position: relative; display: inline-block; flex: none; width: var(--exo-orb-size); height: var(--exo-orb-size); vertical-align: middle; isolation: isolate;
+}
+.exo-orb i { position: absolute; display: block; pointer-events: none; }
+.exo-orb-back, .exo-orb-front, .exo-orb-shade, .exo-orb-glow { inset: 0; background: center / 100% 100% no-repeat; }
+.exo-orb-back { background-image: var(--exo-orb-back); }
+.exo-orb-front { background-image: var(--exo-orb-front); mix-blend-mode: screen; mix-blend-mode: plus-lighter; }
+.exo-orb-ball {
+  left: calc((var(--exo-orb-size) - var(--exo-orb-d)) / 2); top: calc((var(--exo-orb-size) - var(--exo-orb-d)) / 2); width: var(--exo-orb-d); height: var(--exo-orb-d);
+  overflow: hidden; border-radius: 50%; background: #000; isolation: isolate; filter: brightness(var(--exo-orb-gain));
+}
+.exo-orb-surf, .exo-orb-gloss {
+  inset: 0; background: var(--exo-orb-map) 0 0 / calc(var(--exo-orb-d) * 2) 100% repeat-x; transform: rotate(var(--exo-orb-lean));
+  animation: exo-orb-turn var(--exo-orb-period) linear infinite;
+}
+.exo-orb-gloss {
+  background-image: var(--exo-orb-map), var(--exo-orb-map); background-blend-mode: multiply, normal; opacity: var(--exo-orb-gloss);
+  mix-blend-mode: screen; mix-blend-mode: plus-lighter;
+}
+.exo-orb-shade { background-image: var(--exo-orb-shade); mix-blend-mode: multiply; }
+.exo-orb-glow { background-image: var(--exo-orb-glow); mix-blend-mode: screen; mix-blend-mode: plus-lighter; }
+@keyframes exo-orb-turn { from { background-position: 0 0; } to { background-position: calc(var(--exo-orb-d) * 2) 0; } }
+@media (prefers-reduced-motion: reduce) { .exo-orb-surf, .exo-orb-gloss { animation: none; } }
+@media (forced-colors: active) { .exo-orb, .exo-orb i { forced-color-adjust: none; } .exo-orb-surf, .exo-orb-gloss { animation: none; } }
+/* Luật cỡ chung (chủ dự án 28/11/2026, ORB-RULE): logo hành tinh ở ĐẦU TRANG của mọi sản phẩm có QUẢ CẦU (.exo-orb-ball, không phải ô)
+   cùng đường kính: 88 px từ màn rộng 587 px trở lên, co theo màn (15vw) ở điện thoại, nhỏ nhất 56 px (58,5 px ở 390 px). Ô = quả cầu /
+   --exo-orb-fill (hành tinh có vành chiếm ~40-47 % ô, hành tinh tròn ~86 %), nên vành và quầng tràn quanh quả cầu: lề âm do trang tự đặt.
+   Gắn lớp exo-orb-head và KHÔNG đặt --exo-orb-size cho logo này (ở style hay CSS của trang). Miễn: thanh trên 30 px của trang chủ, thanh làm
+   việc trong app/admin của LIMS, màn chào Geulbit, logo ở chân trang và thẻ. Kiểm trên trang thật: Ops_Exomaly/checks/orb_size_check.py. */
+.exo-orb.exo-orb-head { --exo-orb-ball: clamp(56px, 15vw, 88px); --exo-orb-size: calc(var(--exo-orb-ball) / var(--exo-orb-fill)); }
